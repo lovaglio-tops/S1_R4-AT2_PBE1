@@ -3,15 +3,21 @@ const app = express();
 const PORT = 8081;
 const fs = require("fs");
 
-app.get("/eventos", (req, res) => { //chave para de acesso para o arquivo json
+app.get("/livros", (req, res) => { //chave para de acesso para o arquivo json
     try {
-        const { dataEvento } = req.query;
-        const data = fs.readFileSync(`./eventos.json`, `utf-8`); // ler o arquivo json
-        let eventos = JSON.parse(data); // transformar em objeto java script
-        if (dataEvento) {
-            eventos = eventos.filter(evento => evento.data.includes(dataEvento));
+        const { nomeLivro, lancamento, autor } = req.query;
+        const data = fs.readFileSync(`./livros.json`, `utf-8`); // ler o arquivo json
+        let livros = JSON.parse(data); // transformar em objeto java script
+        if (nomeLivro) {
+            livros = livros.filter(livro => livro.nomeLivro.toLowerCase().includes(nomeLivro.toLowerCase()));
         }
-        res.status(200).json(eventos);
+        if (lancamento) {
+            livros = livros.filter(livro => livro.lancamento <= lancamento);
+        }
+        if (autor) {
+            livros = livros.filter(livro => livro.autor.toLowerCase().includes(autor.toLowerCase()));
+        }
+        res.status(200).json(livros);
     } catch (error) {
         console.error("erro ao ler o arquivp json", error);
         res.status(500).send("erro interno no servidor")
