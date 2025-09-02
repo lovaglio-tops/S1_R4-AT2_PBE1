@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "nomeEvento": "natal",
+        "data": "2025-12-25"
+    },
+    {
+        "id": 2,
+        "nomeEvento": "ano novo",
+        "data": "2025-12-31"
+    },
+    {
+        "id": 3,
+        "nomeEvento": "festa do peao",
+        "data": "2026-10-31"
+    },
+    {
+         "id": 4,
+        "nomeEvento": "dia das maes",
+        "data": "2026-05-10"
+    },
+    {
+         "id": 5,
+        "nomeEvento": "show morada",
+        "data": "2027-10-12"
+    }
+]
